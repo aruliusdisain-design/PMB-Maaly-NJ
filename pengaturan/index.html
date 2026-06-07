@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengaturan Admin - PMB Ma'had Aly Nurul Jadid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo-ma.png" alt="Logo Mahad Aly Nurul Jadid">
+        <span><span class="brand-title">MA'HAD ALY NURUL JADID</span><span class="brand-sub">Penerimaan Mahasantri Baru</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Dashboard</a>
+        <a class="nav-link" href="../fakultas/1/index.html">Marhalah</a>
+        <a class="nav-link" href="../jalur_pendaftaran/index.html">Info Pendaftaran</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-yellow" href="../login-pmb/index.html">Masuk</a>
+        <a class="btn btn-navy" href="../pendaftaran-pmb/index.html">Daftar Baru</a>
+        <button class="mobile-menu" id="mobileMenuButton" aria-label="Buka menu" aria-expanded="false" type="button"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+  <div class="mobile-panel" id="mobilePanel" aria-label="Menu mobile">
+    <div class="mobile-group"><a href="../index.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></div>
+    <div class="mobile-group">
+      <p class="mobile-heading">Marhalah</p>
+      <a href="../fakultas/1/index.html"><i class="fa-solid fa-building-columns"></i> Semua Marhalah</a>
+      <a href="../fakultas/2/index.html"><i class="fa-solid fa-book-quran"></i> Marhalah I`dadiyah</a>
+      <a href="../fakultas/3/index.html"><i class="fa-solid fa-chalkboard-user"></i> Marhalah Tamhidiyah</a>
+    </div>
+    <div class="mobile-group">
+      <p class="mobile-heading">Info Pendaftaran</p>
+      <a href="../jalur_pendaftaran/index.html"><i class="fa-solid fa-route"></i> Jalur Pendaftaran</a>
+      <a href="../alur_pendaftaran/index.html"><i class="fa-solid fa-list-check"></i> Alur Pendaftaran</a>
+      <a href="../biaya_pendidikan/index.html"><i class="fa-solid fa-calculator"></i> Biaya Pendidikan</a>
+      <a href="../brosur/index.html"><i class="fa-solid fa-file-pdf"></i> Unduh Brosur</a>
+    </div>
+    <div class="mobile-group">
+      <a href="../login-pmb/index.html"><i class="fa-solid fa-right-to-bracket"></i> Masuk</a>
+      <a href="../pendaftaran-pmb/index.html"><i class="fa-solid fa-user-plus"></i> Daftar Baru</a>
+    </div>
+  </div>
+  <main>
+    <div class="container">
+      <section class="page-hero">
+        <span class="badge">Admin</span>
+        <h1>Pengaturan Website PMB</h1>
+        <p class="lead">Kelola identitas, warna, menu, konten halaman, jadwal, kontak, footer, dan data program dari satu tempat.</p>
+      </section>
+      <section id="settingsApp" class="grid"></section>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="../assets/logo-ma.png" alt="Logo Mahad Aly Nurul Jadid"><strong>MA'HAD ALY<br><span>Nurul Jadid</span></strong></div>
+      <p>Panel pengaturan PMB Ma'had Aly Nurul Jadid.</p>
+      <p><a href="../index.html">Dashboard</a><br><a href="../login-pmb/index.html">Login</a></p>
+    </div>
+  </footer>
+  <script src="../assets/app.js?v=20260607-admin-safari-fix" data-root="../"></script>
+  <script>
+    const mobileMenuButton = document.getElementById("mobileMenuButton");
+    const mobilePanel = document.getElementById("mobilePanel");
+    if (mobileMenuButton && mobilePanel) {
+      mobileMenuButton.addEventListener("click", () => {
+        const open = mobilePanel.classList.toggle("open");
+        mobileMenuButton.setAttribute("aria-expanded", String(open));
+        mobileMenuButton.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+      });
+      mobilePanel.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          mobilePanel.classList.remove("open");
+          mobileMenuButton.setAttribute("aria-expanded", "false");
+          mobileMenuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
